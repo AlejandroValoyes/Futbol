@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arena Elite Football</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ARENA ELITE</div>
+    <nav>
+      <a href="#home">Inicio</a>
+      <a href="#squad">Jugadores</a>
+      <a href="#game">Juego</a>
+      <a href="#stats">Estadísticas</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <span class="tag">TEMPORADA 2026</span>
+        <h1>Tu lógica, tus tácticas, tu equipo campeón.</h1>
+        <p>Desarrolla habilidades en programación mientras exploras un juego interactivo de fútbol con los mejores jugadores del mundo.</p>
+        <div class="hero-actions">
+          <a href="#squad" class="button button-primary">Elegir plantilla</a>
+          <a href="#game" class="button button-secondary">Jugar ahora</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="player-card hero-player">
+          <div class="player-badge">Elite</div>
+          <div class="player-info">
+            <span>Delantero</span>
+            <h2>Kylian Mbappé</h2>
+            <div class="rating">95</div>
+          </div>
+          <div class="player-stats">
+            <div><strong>Velocidad</strong> 98</div>
+            <div><strong>Poder</strong> 90</div>
+            <div><strong>Técnica</strong> 96</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-grid">
+      <article>
+        <h3>Selección de Jugadores</h3>
+        <p>Filtra tu once ideal entre los mejores talentos y compara sus estadísticas dinámicamente.</p>
+      </article>
+      <article>
+        <h3>Niveles de Dificultad</h3>
+        <p>Prueba tres modos de juego con diferentes desafíos y mecánicas de puntaje.</p>
+      </article>
+      <article>
+        <h3>Estadísticas en Tiempo Real</h3>
+        <p>Observa cómo tus decisiones impactan en la puntuación, experiencia y la eficiencia del equipo.</p>
+      </article>
+    </section>
+
+    <section id="squad" class="section-panel">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">LINEUP SELECTION</span>
+          <h2>Escoge tu alineación de élite</h2>
+        </div>
+      </div>
+      <div class="panel-content">
+        <aside class="filters-panel">
+          <h3>Filtros</h3>
+          <div class="filter-group">
+            <label><input type="checkbox" value="Forward" checked /> Delanteros</label>
+            <label><input type="checkbox" value="Midfielder" checked /> Centrocampistas</label>
+            <label><input type="checkbox" value="Defender" checked /> Defensas</label>
+            <label><input type="checkbox" value="Goalkeeper" checked /> Porteros</label>
+          </div>
+          <div class="filter-group">
+            <label for="ratingRange">Rating mínimo</label>
+            <input id="ratingRange" type="range" min="70" max="99" value="85" />
+            <div class="slider-value"><span id="ratingValue">85</span></div>
+          </div>
+          <button id="applyFilters" class="button button-primary">Aplicar filtros</button>
+        </aside>
+        <div class="player-collection" id="playerList">
+          <!-- Player cards inserted by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="section-panel section-game">
+      <div class="section-header">
+        <div>
+          <span class="section-tag">MATCH MODE</span>
+          <h2>Desafío táctico</h2>
+          <p>Selecciona un jugador, elige la dificultad y prueba tu lógica en cada tiro.</p>
+        </div>
+      </div>
+      <div class="game-grid">
+        <div class="game-aside">
+          <div class="game-card">
+            <h3>Jugador activo</h3>
+            <div class="active-player" id="activePlayerCard">
+              <div class="player-avatar"></div>
+              <div>
+                <p class="player-role">Elige un jugador</p>
+                <h3 id="activePlayerName">-</h3>
+                <span id="activePlayerClub">-</span>
+              </div>
+            </div>
+            <div class="difficulty-panel">
+              <h4>Dificultad</h4>
+              <button class="diff-btn active" data-level="easy">Fácil</button>
+              <button class="diff-btn" data-level="medium">Medio</button>
+              <button class="diff-btn" data-level="hard">Pro</button>
+            </div>
+            <div class="scoreboard">
+              <div><strong>Puntos</strong><span id="scoreValue">0</span></div>
+              <div><strong>Intenta</strong><span id="attemptsValue">0</span></div>
+              <div><strong>Éxitos</strong><span id="successValue">0</span></div>
+            </div>
+            <button id="startGameBtn" class="button button-primary" disabled>Iniciar Partido</button>
+          </div>
+        </div>
+
+        <div class="game-field">
+          <div class="field-top">
+            <div class="field-info">
+              <span>Juego activo</span>
+              <div id="statusText">Selecciona un jugador para comenzar.</div>
+            </div>
+          </div>
+          <div class="field-board" id="fieldBoard">
+            <div class="goal-area">
+              <div class="goal-target" id="goalTarget">?</div>
+            </div>
+            <div class="player-token" id="playerToken">⚽</div>
+          </div>
+          <div class="game-actions">
+            <button class="button button-secondary" data-action="left">Izquierda</button>
+            <button class="button button-secondary" data-action="center">Centro</button>
+            <button class="button button-secondary" data-action="right">Derecha</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats" class="section-panel stats-panel">
+      <div class="section-header">
+        <span class="section-tag">DATA FEED</span>
+        <h2>Resultados y progresión</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>Experiencia ganada</h3>
+          <p id="xpValue">0 XP</p>
+        </div>
+        <div class="stat-card">
+          <h3>Jugadores seleccionados</h3>
+          <p id="pickedCount">0</p>
+        </div>
+        <div class="stat-card">
+          <h3>Mejor jugador</h3>
+          <p id="bestPlayer">-</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Proyecto final de lógica de programación - Juego de fútbol interactivo.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
